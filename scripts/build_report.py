@@ -128,12 +128,12 @@ svg .estimate {{ stroke: var(--b); stroke-dasharray: 5 4; }}
 and landing, and decides when to open two parachutes. A study project: it has never flown.
 <a href="{REPO}">Source code</a></p>
 
-<h2>One simulated flight, with the barometer dying on the way</h2>
+<h2>One simulated flight, with the barometer returning random spikes</h2>
 {flight_chart()}
 <p class="key"><span><i style="background:var(--a)"></i>true altitude</span>
 <span><i style="background:var(--b)"></i>computer's estimate</span></p>
-<p class="note">With no altitude left, the computer opens the main parachute early instead of
-risking a landing at drogue speed.</p>
+<p class="note">About one reading in fifty is wrong by as much as two kilometres. The estimate stays on
+the true altitude, the drogue opens at the top and the main near 150 m.</p>
 
 <h2>Fault injection: {safe:,} of {flights:,} flights safe</h2>
 <p>Random rockets, one fault each, on random seeds that were not used while writing the code.
