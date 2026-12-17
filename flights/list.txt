@@ -1,0 +1,12 @@
+dx3-g77-20210205 First_Flight_DX3/20210205_MiniDX3_G77-10R-L_trimmed.TXT
+dx3-g79-20210205 First_Flight_DX3/20210205_MiniDX3_G79-10W-L_trimmed.TXT
+dx3-h128w-20210410 First_Flight_DX3/20210410_MiniDX3_H128W-14_Trimmed.TXT
+vul-g78-20210205 Vulcanite/20210205_Vulcanite_G78-10G-L_trimmed_pruned.TXT
+vul-h128w-20210410 Vulcanite/20210410_Vulcanite_H128W-10_Trimmed.TXT
+weasel-g80t-20230211 Weasel/20230211_1_weasel_G80T-12_Trimmed.TXT
+ddv-i140w-20230211 DDVulcanite/20230211_1_Vulcanite_I140W-14_Trimmed.TXT
+weasel-h128w-20230708 Weasel/2023-07-08_Weasel_H128W-14_Trimmed.TXT
+adv-j825r-20220609 Adventurer/22020609_Adv_J825R_F1_Trimmed.TXT
+adv-j570-20220610 Adventurer/20220610_ADV_J570_Trimmed.TXT
+adv-j530-20220610 Adventurer/20220610_ADV_J530_Trimmed.TXT
+adv-j530-20220611 Adventurer/20220611_Adv_J530_Trimmed.TXT

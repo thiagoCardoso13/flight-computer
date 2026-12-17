@@ -1,0 +1,27 @@
+name: CI
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v7
+      - run: cmake -B build/cmake -DCMAKE_CXX_COMPILER=${{ matrix.cxx }}
+      - run: cmake --build build/cmake -j
+      - run: ctest --test-dir build/cmake --output-on-failure
+      - run: make sanitize CXX=${{ matrix.cxx }}
+      - run: make no-heap CXX=${{ matrix.cxx }}
+  microcontroller:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: sudo apt-get update && sudo apt-get install -y gcc-arm-none-eabi libnewlib-arm-none-eabi libstdc++-arm-none-eabi-newlib
+      - name: Build the core for a Cortex-M4
+        run: |
+          arm-none-eabi-g++ -std=c++17 -Os -mcpu=cortex-m4 -mthumb -mfloat-abi=hard -mfpu=fpv4-sp-d16 \
+            -fno-exceptions -fno-rtti -Wall -Wextra -Wshadow -Werror -Iinclude \
+            -c src/flight_computer.cpp -o flight_computer.o
+          arm-none-eabi-size flight_computer.o
+          ! arm-none-eabi-nm -u flight_computer.o | grep -E '_Zn|_Zd|malloc|__cxa_throw'
