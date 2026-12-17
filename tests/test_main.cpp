@@ -104,7 +104,7 @@ void stays_on_the_pad_for_any_mounting_direction() {
 void finds_the_up_axis_and_detects_liftoff() {
     fc::FlightComputer c;
     std::uint64_t t = rest(c, 2.0, 0.0F, 0.0F, -1.0F);  // up is -z
-    for (int i = 0; i < 200; ++i, t += 1000) c.on_imu(t, 0.0F, 0.0F, -9.0F - (i % 2) * 0.01F);
+    for (int i = 0; i < 200; ++i, t += 1000) c.on_imu(t, 0.0F, 0.0F, -9.0F - static_cast<float>(i % 2) * 0.01F);
     CHECK(c.phase() == fc::Phase::Boost);
     CHECK(near(c.liftoff().t_s, 2.0F, 0.02F));
 }
@@ -112,7 +112,7 @@ void finds_the_up_axis_and_detects_liftoff() {
 void a_short_knock_is_not_liftoff() {
     fc::FlightComputer c;
     std::uint64_t t = rest(c, 2.0, 0.0F, 1.0F, 0.0F);
-    for (int i = 0; i < 60; ++i, t += 1000) c.on_imu(t, 0.0F, 6.0F + (i % 2) * 0.01F, 0.0F);
+    for (int i = 0; i < 60; ++i, t += 1000) c.on_imu(t, 0.0F, 6.0F + static_cast<float>(i % 2) * 0.01F, 0.0F);
     rest(c, 2.0, 0.0F, 1.0F, 0.0F, t);
     CHECK(c.phase() == fc::Phase::Pad);
 }
@@ -124,7 +124,7 @@ void backup_timer_fires_when_both_sensors_are_useless() {
     std::uint64_t t = rest(c, 2.0, 0.0F, 1.0F, 0.0F);
     // Liftoff, then a constant push that never ends and no barometer at all.
     for (int i = 0; i < 20000 && !c.drogue().happened; ++i, t += 1000) {
-        c.on_imu(t, 0.0F, 3.0F + (i % 2) * 0.01F, 0.0F);
+        c.on_imu(t, 0.0F, 3.0F + static_cast<float>(i % 2) * 0.01F, 0.0F);
     }
     CHECK(c.drogue().happened);
     CHECK(c.drogue().reason == fc::Reason::Timer);
@@ -145,7 +145,7 @@ void a_bad_first_reading_does_not_stay_as_ground_level() {
     fc::FlightComputer c;
     std::uint64_t t = 0;
     for (int i = 0; i < 8000; ++i, t += 1000) {
-        c.on_imu(t, 0.0F, 1.0F + (i % 2) * 0.004F, 0.0F);
+        c.on_imu(t, 0.0F, 1.0F + static_cast<float>(i % 2) * 0.004F, 0.0F);
         if (i % 20 == 0) c.on_baro(t, i == 0 ? kPadPa + 7000.0F : kPadPa + (i % 40 == 0 ? 1.0F : 0.0F));
     }
     CHECK(c.phase() == fc::Phase::Pad);
