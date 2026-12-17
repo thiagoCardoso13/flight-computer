@@ -9,6 +9,8 @@ liftoff, burnout, apogee and landing, and decides when to open the drogue and ma
 
 This is a study project. It has not flown and must not be used to fly anything.
 
+![Demo](docs/demo.gif)
+
 ## Results
 
 - **Simulation:** 12,000 of 12,000 flights safe, across 11 injected faults and a clean case, on random
