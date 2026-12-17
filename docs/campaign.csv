@@ -1,0 +1,13 @@
+fault,flights,safe,no_liftoff,fired_on_pad,no_drogue,no_main,fast_drogue,hard_landing,delay_median_s,delay_p5_s,delay_p95_s,loss_p95_m,timer_drogue,worst_seed
+none,1000,1000,0,0,0,0,0,0,0.24,0.23,0.25,0.3,0,0
+barometer dies,1000,1000,0,0,0,0,0,0,0.24,-0.22,0.31,0.5,0,0
+barometer freezes,1000,1000,0,0,0,0,0,0,0.21,-0.48,0.26,0.3,0,0
+barometer spikes,1000,1000,0,0,0,0,0,0,0.24,0.23,0.25,0.3,0,0
+barometer 8x noise,1000,1000,0,0,0,0,0,0,0.24,0.17,0.31,0.5,0,0
+transonic pressure error,1000,1000,0,0,0,0,0,0,0.24,0.23,0.25,0.3,0,0
+accelerometer dies,1000,1000,0,0,0,0,0,0,0.50,0.24,0.56,1.6,0,0
+accelerometer freezes,1000,1000,0,0,0,0,0,0,0.24,0.22,0.26,0.3,0,0
+accelerometer 0.15 g bias,1000,1000,0,0,0,0,0,0,0.24,0.23,0.25,0.3,0,0
+accelerometer clips at 4 g,1000,1000,0,0,0,0,0,0,0.24,0.23,0.25,0.3,0,0
+board tilted 15 degrees,1000,1000,0,0,0,0,0,0,0.24,0.23,0.25,0.3,0,0
+handling on the pad,1000,1000,0,0,0,0,0,0,0.24,0.23,0.25,0.3,0,0

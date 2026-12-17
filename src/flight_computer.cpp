@@ -149,6 +149,14 @@ void FlightComputer::on_baro(std::uint64_t t_us, float pressure_pa) {
         const float alt = pressure_to_altitude(p) - pressure_to_altitude(pad_pressure_);
         // Follow weather drift slowly; stop following as soon as it looks like a climb.
         if (absf(alt) < 10.0F) pad_pressure_ += (dt / (dt + 5.0F)) * (p - pad_pressure_);
+        // Far from zero but not moving: the reference itself is wrong (a bad first
+        // reading, or the rocket was carried to the pad). Take a new one.
+        const bool off = absf(alt) >= 10.0F && absf(est_.velocity()) < 1.0F;
+        if (rebase_wait_.update(off, t_, 3.0F)) {
+            pad_pressure_ = p;
+            est_.reset(0.0F, 0.0F);
+            rebase_wait_.reset();
+        }
     }
     baro_alt_ = pressure_to_altitude(p) - pressure_to_altitude(pad_pressure_);
 
@@ -167,9 +175,19 @@ void FlightComputer::on_baro(std::uint64_t t_us, float pressure_pa) {
             if (est_.innovation_sigmas(baro_alt_, cfg_.baro_sigma_m) <= cfg_.gate_sigmas) {
                 est_.correct(baro_alt_, cfg_.baro_sigma_m);
                 rejected_ = 0;
-            } else if (++rejected_ >= kResyncAfter) {
-                est_.correct(baro_alt_, cfg_.baro_sigma_m * 0.1F);
-                rejected_ = 0;
+            } else {
+                if (rejected_++ == 0) {
+                    rejected_alt_ = baro_alt_;
+                    rejected_t_ = t_;
+                }
+                if (rejected_ >= kResyncAfter) {
+                    // Take both altitude and speed from the barometer's own record
+                    // of those readings, so a jump is not mistaken for speed.
+                    const float span = t_ - rejected_t_;
+                    est_.reset(baro_alt_,
+                               span > 0.0F ? (baro_alt_ - rejected_alt_) / span : 0.0F);
+                    rejected_ = 0;
+                }
             }
         }
     }
@@ -212,11 +230,11 @@ void FlightComputer::step(float t) {
         case Phase::Boost: {
             const float since = t - liftoff_.t_s;
             const bool thrust_over =
-                burnout_wait_.update(accel_ok_ && up_g_ < 0.0F, t, cfg_.burnout_hold_s);
+                burnout_wait_.update(accel_ok_ && up_g_ < 0.5F, t, cfg_.burnout_hold_s);
             const bool too_long = since > cfg_.max_boost_s;
             const bool no_accel = !accel_ok_ && since > 1.0F;
             // The barometer can also tell that the climb is already over.
-            const bool sinking = baro_ok_ && since > 1.0F && est_.velocity() < 0.0F;
+            const bool sinking = (baro_ok_ || accel_ok_) && since > 1.0F && est_.velocity() < 0.0F;
             if (thrust_over || too_long || no_accel || sinking) {
                 phase_ = Phase::Coast;
                 burnout_ = make_event(t, thrust_over ? Reason::Estimate : Reason::Timer);

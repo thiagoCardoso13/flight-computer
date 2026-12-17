@@ -141,6 +141,30 @@ void ignores_impossible_pressures_and_backward_time() {
     CHECK(std::fabs(c.altitude_m()) < 2.0F);
 }
 
+void a_bad_first_reading_does_not_stay_as_ground_level() {
+    fc::FlightComputer c;
+    std::uint64_t t = 0;
+    for (int i = 0; i < 8000; ++i, t += 1000) {
+        c.on_imu(t, 0.0F, 1.0F + (i % 2) * 0.004F, 0.0F);
+        if (i % 20 == 0) c.on_baro(t, i == 0 ? kPadPa + 7000.0F : kPadPa + (i % 40 == 0 ? 1.0F : 0.0F));
+    }
+    CHECK(c.phase() == fc::Phase::Pad);
+    CHECK(std::fabs(c.altitude_m()) < 2.0F);
+}
+
+// Flights that failed when first tried on new seeds.
+void earlier_failures_stay_fixed() {
+    const fc::Config config;
+    const struct { std::uint32_t seed; sim::Fault fault; } cases[] = {
+        {100527, sim::Fault::BaroSpikes},
+        {100905, sim::Fault::BaroDead},
+        {100905, sim::Fault::BaroStuck},
+    };
+    for (const auto& k : cases) {
+        CHECK(sim::safe(sim::fly(sim::random_rocket(k.seed), k.fault, k.seed, config)));
+    }
+}
+
 void the_core_allocates_nothing() {
     const long before = g_allocations;
     fc::FlightComputer c;
@@ -195,6 +219,8 @@ int main() {
         {"a short knock is not liftoff", a_short_knock_is_not_liftoff},
         {"backup timer fires", backup_timer_fires_when_both_sensors_are_useless},
         {"ignores impossible input", ignores_impossible_pressures_and_backward_time},
+        {"a bad first reading is replaced", a_bad_first_reading_does_not_stay_as_ground_level},
+        {"earlier failures stay fixed", earlier_failures_stay_fixed},
         {"the core allocates nothing", the_core_allocates_nothing},
         {"every fault ends safely", every_fault_ends_safely},
         {"clean flights deploy near apogee", clean_flights_deploy_near_apogee},

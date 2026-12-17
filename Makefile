@@ -33,3 +33,10 @@ clean:
 	rm -rf build
 
 .PHONY: test sanitize no-heap clean
+
+# Rebuilds the report page from the committed results and one simulated flight.
+report: build/campaign
+	./build/campaign --trace 9 1 > docs/trace.csv
+	python3 scripts/build_report.py
+
+.PHONY: report

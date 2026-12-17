@@ -117,7 +117,10 @@ class FlightComputer {
     bool baro_ok_ = true;
     float baro_alt_ = 0.0F;
     int rejected_ = 0;
+    float rejected_alt_ = 0.0F;
+    float rejected_t_ = 0.0F;
 
+    Debounce rebase_wait_;
     Debounce liftoff_accel_;
     Debounce liftoff_baro_;
     Debounce burnout_wait_;

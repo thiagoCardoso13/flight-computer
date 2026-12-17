@@ -1,0 +1,13 @@
+id,ref_apogee_m,ref_apogee_s,liftoff_error_s,drogue_delay_s,drogue_reason,main,main_alt_m,pass_liftoff,pass_drogue,pass_pad,pass_main
+dx3-g77-20210205,853,11.80,0.00,0.96,estimate,estimate,148,1,1,1,1
+dx3-g79-20210205,917,12.12,0.00,1.22,estimate,estimate,148,1,1,1,1
+dx3-h128w-20210410,1249,13.67,0.00,0.16,estimate,estimate,147,1,1,1,1
+vul-g78-20210205,421,9.59,0.00,0.13,estimate,estimate,148,1,1,1,1
+vul-h128w-20210410,632,10.94,0.00,0.17,estimate,estimate,148,1,1,1,1
+weasel-g80t-20230211,960,12.67,0.00,0.09,estimate,estimate,149,1,1,1,1
+ddv-i140w-20230211,1160,14.76,0.00,0.07,estimate,estimate,142,1,1,1,1
+weasel-h128w-20230708,1056,13.40,0.09,0.16,estimate,estimate,149,1,1,1,1
+adv-j825r-20220609,2561,21.48,0.00,0.15,estimate,estimate,148,1,1,1,1
+adv-j570-20220610,2662,22.37,0.00,0.04,estimate,estimate,148,1,1,1,1
+adv-j530-20220610,3007,23.14,0.00,0.24,estimate,estimate,148,1,1,1,1
+adv-j530-20220611,2852,24.29,0.00,-1.48,estimate,estimate,148,1,0,1,1
